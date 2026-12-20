@@ -669,7 +669,7 @@
     if (hostTipEl) {
       if (mirror.mirrorKey === "gofile") {
         hostTipEl.innerHTML =
-          'Tới <strong>Gofile.io</strong>, bấm nút <strong>Download</strong> cạnh file <code>Naruto_Offline_v1.1.0.apk</code> (1.65 GB) và file <code>.sha256</code> để kiểm chứng.';
+          'Tới <strong>Gofile.io</strong>, bấm nút <strong>Download</strong> cạnh file <code>Naruto_Offline_v1.1.0.apk</code> (1.65 GB), <code>Shinobi_Offline_Full_v1.0.0.zip</code> (22.85 GB) và file <code>.sha256</code>.';
       } else {
         hostTipEl.innerHTML =
           'Tới Google Drive, nếu thấy báo "Không thể quét vi-rút" (do file lớn), cứ bấm <strong>Vẫn tải xuống (Download anyway)</strong>.';
