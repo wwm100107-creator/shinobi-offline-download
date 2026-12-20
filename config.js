@@ -24,7 +24,7 @@ window.SHINOBI_SITE_CONFIG = {
     fileName: "Naruto_Offline_v1.1.0.apk (+ Data .zip)",
     fileSize: "1.65 GB APK + Data",
     fileCount: "466 Ninja · 4.441 gói VH",
-    sha256: "8c7f624b3872cef13b3ac11f71008bb76a04aaf3bc4783d09df45da285d376be",
+    sha256: "f648c92523dde9fe070307ac9771aa448c1a570d023fd2a250064bfd5633b7c9",
     dataSha256: "876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a",
     minDiskFree: "~25 GB (Data) / ~45 GB (khi giải nén)",
     recommendedEmulator: "Android 8+ (Không cần Root) hoặc PC MuMu 12 / LDPlayer",
