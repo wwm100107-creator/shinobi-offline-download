@@ -14,19 +14,20 @@ window.SHINOBI_SITE_CONFIG = {
     minAwaySeconds: 6,
   },
 
-  // 2. Thông tin gói phát hành
+  // 2. Thông tin gói phát hành v1.1.0 (Dùng chung 1 bản APK cho Android & PC Giả lập)
   release: {
-    title: "NARUTO PC — Bản Offline Hoàn Thiện",
-    shortTitle: "GET LINK NARUTO PC",
-    subtitle: "Chơi trên PC Windows (Giả lập MuMu 12 / LDPlayer) · Server Rust 100% Offline · Việt Hóa 4.441 Gói",
-    version: "v1.0.0 · PC Windows",
+    title: "NARUTO OFFLINE — Android & PC (Hybrid v1.1.0)",
+    shortTitle: "GET LINK NARUTO OFFLINE",
+    subtitle: "1 File APK Duy Nhất cho Điện Thoại Android & PC Giả Lập · Mặc Định VPS Cộng Đồng + Dự Phòng Offline Trên Máy · Việt Hóa 4.441 Gói",
+    version: "v1.1.0 · Android & PC",
     updatedAt: "20/12/2026",
-    fileName: "Shinobi_Offline_Full_v1.0.0.zip",
-    fileSize: "22.85 GB",
-    fileCount: "70.184 tệp",
-    sha256: "876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a",
-    minDiskFree: "~50 GB trống",
-    recommendedEmulator: "PC Windows + MuMu Player 12 (64-bit, bật Root)",
+    fileName: "Naruto_Offline_v1.1.0.apk (+ Data .zip)",
+    fileSize: "1.65 GB APK + Data",
+    fileCount: "466 Ninja · 4.441 gói VH",
+    sha256: "8c7f624b3872cef13b3ac11f71008bb76a04aaf3bc4783d09df45da285d376be",
+    dataSha256: "876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a",
+    minDiskFree: "~25 GB (Data) / ~45 GB (khi giải nén)",
+    recommendedEmulator: "Android 8+ (Không cần Root) hoặc PC MuMu 12 / LDPlayer",
   },
 
   // 3. Nhiệm vụ mở khóa tuần tự (kiểm tra thời gian rời tab thực tế + HMAC phía server)
@@ -54,28 +55,28 @@ window.SHINOBI_SITE_CONFIG = {
   // 4. Danh sách Mirror (URL thật chỉ được Cloudflare Worker trả về sau khi xác thực HMAC!)
   mirrors: [
     {
-      id: "primary-link4m",
-      mirrorKey: "primary",
-      name: "Link Chính — Tải Trực Tiếp File ZIP (22.85 GB)",
-      host: "Google Drive (Tốc độ cao)",
+      id: "folder-link4m",
+      mirrorKey: "folder",
+      name: "Kho Google Drive Đầy Đủ — APK v1.1.0 (1.65 GB) + Data (.zip)",
+      host: "Google Drive Folder (Tốc độ cao)",
       adProvider: "Link4m",
-      adHint: "Link tải được cấp qua cổng bảo vệ HMAC — vượt 1 bước Link4m (~15 giây) để tải file 22.85 GB",
+      adHint: "Mở thư mục Google Drive gồm Naruto_Offline_v1.1.0.apk, gói Data .zip và mã kiểm chứng SHA-256",
       badge: "Khuyên dùng",
       recommended: true,
       enabled: true,
-      note: "Link trực tiếp file Shinobi_Offline_Full_v1.0.0.zip (22.85 GB) trên Google Drive",
+      note: "Chứa đủ bộ Naruto_Offline_v1.1.0.apk (1.65 GB) + Data (.zip) dùng chung cho cả Android lẫn PC giả lập MuMu 12 / LDPlayer",
     },
     {
-      id: "folder-link4m",
-      mirrorKey: "folder",
-      name: "Link Thư Mục Google Drive (Gồm ZIP + SHA-256)",
-      host: "Google Drive Folder",
+      id: "primary-link4m",
+      mirrorKey: "primary",
+      name: "Link Trực Tiếp Gói Data (.zip — 22.85 GB)",
+      host: "Google Drive (File trực tiếp)",
       adProvider: "Link4m",
-      adHint: "Mở thư mục Google Drive gồm file game + file kiểm chứng SHA-256",
-      badge: "Kèm SHA-256",
+      adHint: "Link tải trực tiếp file Data .zip (dùng nút 'Nạp file Data (.zip)' trong app để giải nén tự động không cần Root)",
+      badge: "Gói Data Full",
       recommended: false,
       enabled: true,
-      note: "Dùng khi muốn tải thêm file .sha256 hoặc dự phòng nếu link file chính quá lượt tải",
+      note: "Dùng để tải trực tiếp gói dữ liệu 20 GB + 4.441 gói Việt hóa (tương thích hoàn toàn với nút Nạp Data trong APK v1.1.0)",
     },
   ],
 
@@ -95,12 +96,13 @@ window.SHINOBI_SITE_CONFIG = {
   },
 
   community: {
-    authorName: "NARUTO PC — Offline Community",
+    authorName: "NARUTO OFFLINE — Cộng Đồng Bảo Tồn Game",
     tiktokUrl: "https://www.tiktok.com/@liwctuaz?is_from_webapp=1&sender_device=pc",
+    bugReportUrl: "https://docs.google.com/document/d/1tnlFg7bWrcvYKJbHSX9ANngmGmZwOigPem_1fjTVss4/edit?tab=t.0",
     discordUrl: "",
     facebookUrl: "",
     youtubeUrl: "",
     donateNote:
-      "Bản chỉ dành cho PC Windows (qua giả lập MuMu 12 / LDPlayer). Chỉ cần Follow TikTok @liwctuaz (tối thiểu 6 giây) để mở khóa link Google Drive 22.85 GB!",
+      "Bản v1.1.0 dùng chung 1 file APK duy nhất cho cả Điện thoại Android (không cần Root) và PC Windows (MuMu 12 / LDPlayer). Chỉ cần Follow TikTok @liwctuaz (tối thiểu 6 giây) để mở khóa kho tải Google Drive!",
   },
 };

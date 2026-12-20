@@ -261,7 +261,7 @@
     setText("specUpdated", r.updatedAt);
     setText("sha256Value", r.sha256);
 
-    setText("unlockPageTitle", r.shortTitle || "GET LINK SHINOBI OFFLINE");
+    setText("unlockPageTitle", r.shortTitle || "GET LINK NARUTO OFFLINE");
     setText("unlockPageVer", r.version);
     setText("unlockPageSize", r.fileSize);
 
@@ -272,7 +272,8 @@
     const comm = $("communityLinks");
     if (comm) {
       const links = [
-        { label: "TikTok", url: c.tiktokUrl },
+        { label: "📝 Báo Lỗi (Google Docs)", url: c.bugReportUrl },
+        { label: "TikTok @liwctuaz", url: c.tiktokUrl },
         { label: "Discord", url: c.discordUrl },
         { label: "Facebook", url: c.facebookUrl },
         { label: "YouTube", url: c.youtubeUrl },
