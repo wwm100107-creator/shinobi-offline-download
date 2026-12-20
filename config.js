@@ -16,17 +16,17 @@ window.SHINOBI_SITE_CONFIG = {
 
   // 2. Thông tin gói phát hành
   release: {
-    title: "Shinobi Offline — Bản Hoàn Thiện Cộng Đồng",
-    shortTitle: "GET LINK SHINOBI OFFLINE",
-    subtitle: "Naruto Mobile SEA v1.80.80.8 · Server Rust 100% Offline · Việt Hóa Đầy Đủ 4.441 Gói",
-    version: "v1.0.0 All-in-One",
+    title: "NARUTO PC — Bản Offline Hoàn Thiện",
+    shortTitle: "GET LINK NARUTO PC",
+    subtitle: "Chơi trên PC Windows (Giả lập MuMu 12 / LDPlayer) · Server Rust 100% Offline · Việt Hóa 4.441 Gói",
+    version: "v1.0.0 · PC Windows",
     updatedAt: "20/12/2026",
     fileName: "Shinobi_Offline_Full_v1.0.0.zip",
     fileSize: "22.85 GB",
     fileCount: "70.184 tệp",
     sha256: "876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a",
     minDiskFree: "~50 GB trống",
-    recommendedEmulator: "MuMu Player 12 (64-bit, bật Root)",
+    recommendedEmulator: "PC Windows + MuMu Player 12 (64-bit, bật Root)",
   },
 
   // 3. Nhiệm vụ mở khóa tuần tự (kiểm tra thời gian rời tab thực tế + HMAC phía server)
@@ -95,12 +95,12 @@ window.SHINOBI_SITE_CONFIG = {
   },
 
   community: {
-    authorName: "Shinobi Offline Community",
+    authorName: "NARUTO PC — Offline Community",
     tiktokUrl: "https://www.tiktok.com/@liwctuaz?is_from_webapp=1&sender_device=pc",
     discordUrl: "",
     facebookUrl: "",
     youtubeUrl: "",
     donateNote:
-      "Chỉ cần tắt AdBlock (nếu đang bật) và Follow TikTok @liwctuaz (tối thiểu 6 giây) để hệ thống HMAC tự cấp link tải Google Drive 22.85 GB!",
+      "Bản chỉ dành cho PC Windows (qua giả lập MuMu 12 / LDPlayer). Chỉ cần Follow TikTok @liwctuaz (tối thiểu 6 giây) để mở khóa link Google Drive 22.85 GB!",
   },
 };
