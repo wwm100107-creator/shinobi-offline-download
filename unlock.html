@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Link — Shinobi Offline v1.0.0 All-in-One</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#140804" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="unlock-page-body" data-page="unlock">
+  <div class="chakra-backdrop" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="manga-halftone"></div>
+    <canvas id="chakraEmbers"></canvas>
+  </div>
+
+  <main class="unlock-shell">
+    <!-- Compact Kurama Header -->
+    <header class="unlock-header">
+      <a class="unlock-brand-row" href="index.html" title="Về trang chủ đầy đủ">
+        <span class="unlock-icon-glow">
+          <img src="assets/shinobi-icon.webp" alt="Shinobi Offline" width="54" height="54" />
+        </span>
+        <div>
+          <div class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h1 id="unlockPageTitle">GET LINK SHINOBI OFFLINE</h1>
+          <span class="unlock-header-sub">
+            <span id="unlockPageVer">v1.0.0 All-in-One</span> · <span id="unlockPageSize">22.85 GB</span>
+          </span>
+        </div>
+      </a>
+    </header>
+
+    <!-- ADBLOCK GUARD BANNER -->
+    <section id="adblockAlertBox" class="adblock-alert cel-panel hidden" role="alert">
+      <div class="adblock-alert-body">
+        <strong>⚠ Phát Hiện Trình Chặn Quảng Cáo (AdBlock)</strong>
+        <p>Hãy tạm tắt AdBlock / uBlock / Brave Shields cho trang này rồi bấm kiểm tra lại để mở khóa link tải.</p>
+      </div>
+      <button id="recheckAdblockBtn" class="btn btn-sm btn-chakra btn-full" type="button">Tôi đã tắt — Kiểm tra lại</button>
+    </section>
+
+    <!-- Sequential Task Card -->
+    <section id="unlockChecklistBox" class="unlock-panel cel-panel">
+      <div class="unlock-panel-head">
+        <div>
+          <span class="unlock-kicker">NHIỆM VỤ MỞ KHÓA · HMAC</span>
+          <p class="unlock-sub">Mở TikTok bấm Follow @liwctuaz (tối thiểu 6 giây) rồi quay lại</p>
+        </div>
+        <div class="unlock-counter">
+          <strong id="unlockProgressText">0 / 1</strong>
+        </div>
+      </div>
+
+      <div class="unlock-progress-track" aria-hidden="true">
+        <div id="unlockProgressFill" class="unlock-progress-fill"></div>
+      </div>
+
+      <div id="unlockTaskList" class="unlock-task-list"></div>
+    </section>
+
+    <!-- Compact Unlock Buttons -->
+    <section class="unlock-actions-block">
+      <div class="unlock-block-label">
+        <span>MỞ KHÓA LINK TẢI</span>
+        <span id="unlockGateStatus" class="gate-status-locked">🔒 Đang khóa</span>
+      </div>
+
+      <div id="unlockButtonsList" class="unlock-buttons-list"></div>
+
+      <a id="vipBypassBtn" class="btn btn-md btn-ember-outline btn-full vip-bypass-btn hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+
+      <div id="unlockHelpRow" class="unlock-help-row hidden"></div>
+    </section>
+
+    <!-- Compact SHA-256 & Full Page Backlink -->
+    <footer class="unlock-mini-footer cel-panel">
+      <div class="unlock-sha-row">
+        <div>
+          <span class="checksum-label">SHA-256 CHUẨN</span>
+          <code id="sha256Value" class="checksum-code small-sha">876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a</code>
+        </div>
+        <button id="copyShaBtn" class="btn btn-sm btn-ember-outline" type="button">Copy</button>
+      </div>
+      <div class="unlock-footer-links">
+        <a href="index.html">← Xem ảnh game &amp; Hướng dẫn 3 bước</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- AD-GATE INTERSTITIAL MODAL -->
+  <div id="adModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card cel-panel">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div class="modal-head-row">
+        <img class="modal-icon" src="assets/shinobi-icon.webp" alt="" width="48" height="48" />
+        <div>
+          <div class="modal-badge" id="modalProviderBadge">Link4m</div>
+          <h3 id="modalTitle">Đang Chuẩn Bị Link Tải Xuống</h3>
+        </div>
+      </div>
+      <p id="modalSubtitle" class="muted">Bạn sắp được chuyển tới trang nhận link tải.</p>
+      <div class="safety-box">
+        <strong>Mẹo vượt link an toàn:</strong>
+        <ul>
+          <li>Làm theo đếm ngược của <span id="modalProviderInline">Link4m</span> để lấy link đích (<span id="modalHostInline">Google Drive</span>).</li>
+          <li>Đóng tab quảng cáo lạ nếu bật lên; chỉ tải đúng file <code>Shinobi_Offline_Full_v1.0.0.zip</code> (<strong>22.85 GB</strong>).</li>
+        </ul>
+      </div>
+      <div id="modalAdSlot" class="modal-ad-slot hidden"></div>
+      <div id="placeholderWarning" class="warn-box hidden">
+        <strong>Chế độ xem trước (Chưa dán link thật):</strong><br />
+        Mở file <code>config.js</code> và thay giá trị <code id="placeholderKey">DAN_LINK_...</code> bằng link thật của bạn.
+      </div>
+      <div class="modal-actions">
+        <a id="proceedLinkBtn" class="btn btn-lg btn-chakra btn-full disabled" href="#" target="_blank" rel="noopener noreferrer">
+          Vui lòng chờ <span id="countdownNum">3</span> giây...
+        </a>
+        <a id="sponsorBtn" class="btn btn-md btn-ember-outline btn-full hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO GUIDE MODAL -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Video hướng dẫn vượt link">
+    <div class="video-modal-card cel-panel">
+      <button id="closeVideoBtn" class="modal-close" type="button" aria-label="Đóng video">✕</button>
+      <div class="video-modal-head">
+        <span class="modal-badge">Hướng Dẫn</span>
+        <strong id="videoModalTitle">Video Hướng Dẫn Vượt Link</strong>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="guideIframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+        <video id="guideVideo" controls playsinline preload="metadata" class="hidden"></video>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="ads.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

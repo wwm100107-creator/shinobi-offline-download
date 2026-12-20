@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinobi Offline v1.0.0 — Tải Game All-in-One (100% Offline &amp; Việt Hóa)</title>
+  <meta name="description" content="Tải trọn bộ Shinobi Offline v1.0.0 All-in-One (Naruto Mobile SEA v1.80.80.8): Server Rust 100% Offline, 4.441 gói Việt hóa, 466 Ninja chuẩn, 502 Phó bản 3 sao, cài đặt 1 chạm." />
+  <meta name="theme-color" content="#140804" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Kurama Chakra Atmosphere: warm smoke glow + manga halftone + floating embers -->
+  <div class="chakra-backdrop" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="aura-orb aura-orb-3"></div>
+    <div class="manga-halftone"></div>
+    <canvas id="chakraEmbers"></canvas>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-icon-frame">
+          <img src="assets/shinobi-icon.webp" alt="Shinobi Offline Icon" width="42" height="42" />
+        </span>
+        <span class="brand-text">
+          <strong>SHINOBI OFFLINE</strong>
+          <small id="navVersion">v1.0.0 All-in-One</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#download">Tải Game</a>
+        <a href="#gallery">Ảnh Game</a>
+        <a href="#features">Tính Năng</a>
+        <a href="#guide">Hướng Dẫn</a>
+        <a href="#faq">Hỏi Đáp</a>
+      </nav>
+
+      <a class="btn btn-sm btn-chakra" href="#download">
+        <span>Tải Ngay</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Optional Top Ad Banner Slot (auto-hidden when empty) -->
+    <div id="topAdSlot" class="container ad-slot hidden"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="anime-tag tag-gold"><span>100% OFFLINE</span></span>
+            <span class="anime-tag tag-flame"><span>4.441 GÓI VIỆT HÓA</span></span>
+            <span class="anime-tag tag-ink"><span>138/138 TESTS PASS</span></span>
+          </div>
+
+          <h1 id="heroTitle" class="chakra-title">Shinobi Offline — Bản Hoàn Thiện Cộng Đồng</h1>
+
+          <p id="heroSubtitle" class="hero-sub">
+            Naruto Mobile SEA v1.80.80.8 · Server Rust 100% Offline · Việt Hóa Đầy Đủ 4.441 Gói
+          </p>
+
+          <p class="hero-desc">
+            Giải nén ra là chiến ngay với bộ script cài đặt 1 chạm cho <strong>MuMu Player 12 / LDPlayer</strong>.
+            Tự do chọn giữa <strong>Sandbox vô hạn tài nguyên</strong> hoặc <strong>Cày cuốc hữu hạn từ Lv1</strong> —
+            không cần cài Rust, Python hay chỉnh tay bất kỳ đường dẫn nào.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-chakra" href="#download">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Tải Bản Full (<span id="heroSize">22.85 GB</span>)</span>
+            </a>
+            <a class="btn btn-lg btn-ember-outline" href="#guide">
+              <span>Hướng Dẫn 3 Bước</span>
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-item"><i class="dot-gold"></i>Không virus / mã độc</span>
+            <span class="trust-item"><i class="dot-gold"></i>Sạch 0 save cá nhân</span>
+            <span class="trust-item"><i class="dot-gold"></i>Có mã SHA-256 đối chiếu</span>
+          </div>
+        </div>
+
+        <!-- KEY ART & SPEC PANEL -->
+        <aside class="hero-card cel-panel" aria-label="Thông số gói tải">
+          <div class="panel-slash-ribbon" aria-hidden="true"></div>
+
+          <div class="emblem-showcase">
+            <div class="emblem-ring-wrap">
+              <div class="seal-ring" aria-hidden="true"></div>
+              <img class="emblem-art" src="assets/shinobi-icon.webp" alt="Shinobi Offline Key Art" width="104" height="104" />
+            </div>
+            <div class="emblem-meta">
+              <div class="whisker-row" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="emblem-kicker">ALL-IN-ONE RELEASE</span>
+              <div class="emblem-ver-line">
+                <strong>Bản Phát Hành Chuẩn</strong>
+                <span class="badge-ver" id="cardVersion">v1.0.0</span>
+              </div>
+              <span class="emblem-sub">Đã tối ưu Portable · Sẵn APK &amp; 21 GB Data</span>
+            </div>
+          </div>
+
+          <dl class="spec-list">
+            <div>
+              <dt>Tên tệp</dt>
+              <dd class="mono" id="specFileName">Shinobi_Offline_Full_v1.0.0.zip</dd>
+            </div>
+            <div>
+              <dt>Dung lượng nén</dt>
+              <dd id="specFileSize">22.85 GB</dd>
+            </div>
+            <div>
+              <dt>Tổng số tệp</dt>
+              <dd id="specFileCount">70.184 tệp</dd>
+            </div>
+            <div>
+              <dt>Giả lập khuyên dùng</dt>
+              <dd id="specEmulator">MuMu Player 12 (64-bit, bật Root)</dd>
+            </div>
+            <div>
+              <dt>Ổ cứng cần trống</dt>
+              <dd id="specDisk">~50 GB trống</dd>
+            </div>
+            <div>
+              <dt>Cập nhật</dt>
+              <dd id="specUpdated">20/12/2026</dd>
+            </div>
+          </dl>
+
+          <div class="stats-mini">
+            <div><strong>466</strong><span>Ninja chuẩn</span></div>
+            <div><strong>502</strong><span>Ải 3 sao</span></div>
+            <div><strong>30</strong><span>Cảnh chính</span></div>
+            <div><strong>0%</strong><span>Cần mạng</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DIAGONAL ENERGY DIVIDER -->
+    <div class="slash-divider" aria-hidden="true"></div>
+
+    <!-- DOWNLOAD HUB -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="sec-kicker">
+              <span class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>KHO TẢI XUỐNG CHÍNH THỨC</span>
+            </div>
+            <h2>Mở Khóa &amp; Tải Bản Full (22.85 GB)</h2>
+            <p id="donateBannerText" class="muted">
+              Hoàn thành nhanh vài bước nhỏ bên dưới để mở khóa link tải All-in-One 22.85 GB và ủng hộ duy trì server offline miễn phí!
+            </p>
+          </div>
+          <a class="ad-notice-chip chip-link" href="unlock.html">
+            <span>⚡ Trang Lấy Link Gọn (Mobile) →</span>
+          </a>
+        </div>
+
+        <!-- ADBLOCK GUARD BANNER (auto-hidden when clean) -->
+        <div id="adblockAlertBox" class="adblock-alert cel-panel hidden" role="alert">
+          <div class="adblock-alert-body">
+            <strong>⚠ Phát Hiện Trình Chặn Quảng Cáo (AdBlock / uBlock / Brave Shields)</strong>
+            <p>Vui lòng tạm tắt trình chặn quảng cáo cho trang này để hệ thống xác thực mở khóa link tải và tránh lỗi khi qua Link4m.</p>
+          </div>
+          <button id="recheckAdblockBtn" class="btn btn-sm btn-chakra" type="button">Tôi đã tắt — Kiểm tra lại</button>
+        </div>
+
+        <!-- STEP-BY-STEP UNLOCK CHECKLIST (tối ưu chuyển đổi & doanh thu kép) -->
+        <div id="unlockChecklistBox" class="unlock-panel cel-panel hidden">
+          <div class="unlock-panel-head">
+            <div>
+              <span class="unlock-kicker">NHIỆM VỤ MỞ KHÓA LINK TẢI · BẢO VỆ HMAC</span>
+              <p class="unlock-sub">Mở TikTok bấm Follow <strong>@liwctuaz</strong> (ở lại tối thiểu 6 giây) rồi quay lại để mở khóa link tải bên dưới.</p>
+            </div>
+            <div class="unlock-counter">
+              <strong id="unlockProgressText">0 / 1</strong>
+              <span>Hoàn thành</span>
+            </div>
+          </div>
+
+          <div class="unlock-progress-track" aria-hidden="true">
+            <div id="unlockProgressFill" class="unlock-progress-fill"></div>
+          </div>
+
+          <div id="unlockTaskList" class="unlock-task-list"></div>
+
+          <div id="unlockHelpRow" class="unlock-help-row hidden"></div>
+          <a id="vipBypassBtn" class="btn btn-md btn-ember-outline btn-full vip-bypass-btn hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <div id="mirrorsGrid" class="mirrors-grid" aria-live="polite"></div>
+
+        <!-- SHA-256 Integrity Verification Seal -->
+        <div class="checksum-box cel-panel">
+          <div class="checksum-top">
+            <div>
+              <span class="checksum-label">✦ PHONG ẤN KIỂM CHỨNG TOÀN VẸN SHA-256 (CHỐNG LỖI FILE KHI TẢI)</span>
+              <code id="sha256Value" class="checksum-code">876bc054570087d979fd66657a15e4ea7f485b1a908f98d92ab310126446b41a</code>
+            </div>
+            <button id="copyShaBtn" class="btn btn-sm btn-ember-outline" type="button">Sao chép SHA-256</button>
+          </div>
+          <p class="checksum-hint">
+            Kiểm tra trên Windows PowerShell sau khi tải xong:
+            <code class="inline-code">Get-FileHash .\Shinobi_Offline_Full_v1.0.0.zip -Algorithm SHA256</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Mid Ad Banner Slot (auto-hidden when empty) -->
+    <div id="midAdSlot" class="container ad-slot hidden"></div>
+
+    <!-- SCREENSHOT GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="sec-kicker">
+              <span class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>ẢNH THỰC TẾ TRÊN GIẢ LẬP OFFLINE</span>
+            </div>
+            <h2>Xem Trước Trong Game (Việt Hóa 100%)</h2>
+            <p class="muted">Ảnh chụp trực tiếp từ bản Shinobi Offline v1.0.0 chạy 100% không cần Internet. Nhấn vào từng ảnh để phóng to.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item cel-panel" data-lightbox-src="assets/gallery/shot-1-adventure.webp" data-lightbox-caption="Phó Bản Phiêu Lưu · Tinh Anh · Tu La — 502 ải 3 sao Việt hóa sắc nét">
+            <div class="gallery-img-wrap">
+              <img src="assets/gallery/shot-1-adventure.webp" alt="Phó Bản Phiêu Lưu Naruto Cửu Vĩ" loading="lazy" width="1280" height="720" />
+              <span class="gallery-zoom">Phóng to ⤢</span>
+            </div>
+            <figcaption><strong>Phó Bản Phiêu Lưu &amp; Tu La</strong><span>502 ải 3 sao · Chiến đấu 2D thực tế</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item cel-panel" data-lightbox-src="assets/gallery/shot-2-recruit.webp" data-lightbox-caption="Chiêu Mộ Cao Cấp 7 Tab — Rút 10 lượt / 100 lượt mở khóa 466 Ninja chuẩn">
+            <div class="gallery-img-wrap">
+              <img src="assets/gallery/shot-2-recruit.webp" alt="Chiêu Mộ Cao Cấp Việt Hóa" loading="lazy" width="1280" height="720" />
+              <span class="gallery-zoom">Phóng to ⤢</span>
+            </div>
+            <figcaption><strong>Chiêu Mộ Cao Cấp 7 Tab</strong><span>466 Ninja S / A / B / C chuẩn game gốc</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item cel-panel" data-lightbox-src="assets/gallery/shot-3-arena.webp" data-lightbox-caption="Đấu Trường & Loạn Đấu Tuyệt Địa — Đầy đủ Đấu Điểm, Đại Hội Ninja & Vùng Thử Luyện">
+            <div class="gallery-img-wrap">
+              <img src="assets/gallery/shot-3-arena.webp" alt="Loạn Đấu Tuyệt Địa Việt Hóa" loading="lazy" width="1280" height="720" />
+              <span class="gallery-zoom">Phóng to ⤢</span>
+            </div>
+            <figcaption><strong>Đấu Trường &amp; Loạn Đấu</strong><span>Đấu Điểm · Đại Hội · Thử Luyện đầy đủ</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item cel-panel" data-lightbox-src="assets/gallery/shot-4-shop.webp" data-lightbox-caption="Cửa Hàng Konoha 6 Tab — Đạo Cụ, Đặc Quyền, Hồn Ngọc, Sinh Tồn, Tích Điểm, Tổ Chức">
+            <div class="gallery-img-wrap">
+              <img src="assets/gallery/shot-4-shop.webp" alt="Cửa Hàng Konoha 6 Tab Việt Hóa" loading="lazy" width="1280" height="720" />
+              <span class="gallery-zoom">Phóng to ⤢</span>
+            </div>
+            <figcaption><strong>Cửa Hàng Konoha 6 Tab</strong><span>Mua vật phẩm thật · Lưu bền vững SQLite</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="sec-kicker">
+              <span class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>TRỌN BỘ NỘI DUNG</span>
+            </div>
+            <h2>Có Gì Trong Bản Shinobi Offline v1.0.0?</h2>
+            <p class="muted">Đóng gói trọn bộ Server Rust hiệu năng cao + APK đã cấu hình sẵn + Full Data Việt hóa.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card cel-panel">
+            <span class="card-index">01</span>
+            <h3>466 Ninja &amp; Chiến Đấu 2D Thật</h3>
+            <p>Đầy đủ 63 S / 129 A / 190 B / 84 C chuẩn game gốc, hỗ trợ Đấu Tập 2D (Luyện), Thời trang, Tuyệt kỹ, Thế thân và Nhạc đấu.</p>
+          </article>
+          <article class="feature-card cel-panel">
+            <span class="card-index">02</span>
+            <h3>502 Phó Bản &amp; Vùng Thử Luyện</h3>
+            <p>47 Chương Cốt truyện, Ải Tinh Anh, Tu La, Đường Tu, Thí Luyện Sinh Tồn, Phong Nhiêu Chi Gian, Tiểu Đội Đột Kích và Thử Thách Ninja.</p>
+          </article>
+          <article class="feature-card cel-panel">
+            <span class="card-index">03</span>
+            <h3>Đầy Đủ Sự Kiện 11 Năm &amp; Nhẫn Pháp</h3>
+            <p>Chuỗi sự kiện Kỷ niệm 11 Năm, Nhẫn Pháp Thiếp Mùa 27 (200 cấp), 30 Cảnh chính Làng Lá, Đấu Điểm, Hội Quán Nhiệm Vụ và Tổ Chức.</p>
+          </article>
+          <article class="feature-card cel-panel">
+            <span class="card-index">04</span>
+            <h3>2 Chế Độ: Sandbox &amp; Cày Cuốc Lv1</h3>
+            <p>Tự chọn <code>2_CHAY_SERVER_SANDBOX.bat</code> để trải nghiệm vô hạn tài nguyên hoặc <code>3_CHAY_SERVER_CAY_CUOC.bat</code> để cày từ Lv1 chuẩn gốc.</p>
+          </article>
+          <article class="feature-card cel-panel">
+            <span class="card-index">05</span>
+            <h3>100% Offline &amp; Lưu Save SQLite</h3>
+            <p>Mọi nhân vật, trang bị, cửa hàng 6 tab, chiêu mộ 7 tab và lịch sử ải đều lưu cục bộ ngay trong <code>data\shinobi.db</code> trên máy bạn.</p>
+          </article>
+          <article class="feature-card cel-panel">
+            <span class="card-index">06</span>
+            <h3>Cài Đặt 1 Chạm — Portable 100%</h3>
+            <p>Giải nén ở ổ đĩa bất kỳ là chạy ngay. Script tự dò ADB (MuMu 12 / LDPlayer / BlueStacks), cài APK và chép toàn bộ 21 GB dữ liệu tự động.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP INSTALL GUIDE -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="sec-kicker">
+              <span class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>CÀI ĐẶT NHANH</span>
+            </div>
+            <h2>Hướng Dẫn Cài Đặt Trong 3 Bước</h2>
+            <p class="muted">Chỉ mất vài phút thiết lập lần đầu — những lần sau chỉ cần nháy đúp 1 file duy nhất.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card cel-panel">
+            <span class="step-num">BƯỚC 01</span>
+            <h3>Giải nén gói All-in-One</h3>
+            <p>Giải nén <code>Shinobi_Offline_Full_v1.0.0.zip</code> ra thư mục ngắn không dấu (ví dụ: <code>D:\Shinobi_Offline\</code>). Cài và mở giả lập <strong>MuMu Player 12</strong> (khuyên bật <strong>Quyền Root</strong> trong Cài đặt thiết bị → Khác).</p>
+          </div>
+          <div class="step-card cel-panel">
+            <span class="step-num">BƯỚC 02</span>
+            <h3>Cài Game 1 Chạm (Làm 1 lần)</h3>
+            <p>Đợi giả lập lên màn hình chính Android, nháy đúp chạy file <code>1_CAI_GAME_VAO_GIA_LAP.bat</code>. Script sẽ tự động cài <code>Shinobi_Offline_Signed.apk</code> và chép trọn bộ ~21 GB Data + Việt hóa vào giả lập.</p>
+          </div>
+          <div class="step-card cel-panel">
+            <span class="step-num">BƯỚC 03</span>
+            <h3>Bật Server &amp; Vào Game</h3>
+            <p>Nháy đúp <code>2_CHAY_SERVER_SANDBOX.bat</code> (Vô hạn tài nguyên) hoặc <code>3_CHAY_SERVER_CAY_CUOC.bat</code> (Cày từ Lv1). Giữ cửa sổ Server mở suốt lúc chơi, rồi Đăng ký tài khoản mới ngay trong game!</p>
+          </div>
+        </div>
+
+        <div class="giftcode-banner cel-panel">
+          <div>
+            <strong>✦ Giftcode Mở Khóa Toàn Bộ (Tùy chọn):</strong>
+            <span>Nhập trong mục Quà / Giftcode trong game để mở 466 Ninja, 502 ải 3 sao &amp; nâng Max tài khoản hiện tại.</span>
+          </div>
+          <div class="giftcode-pills">
+            <button class="code-pill" data-copy="MAXALL" type="button">MAXALL</button>
+            <button class="code-pill" data-copy="UNLOCKALL" type="button">UNLOCKALL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="sec-kicker">
+              <span class="whisker-mini" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>GIẢI ĐÁP THẮC MẮC</span>
+            </div>
+            <h2>Câu Hỏi Thường Gặp (FAQ)</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="cel-panel" open>
+            <summary>Làm sao vượt link quảng cáo (Link4m / Yeumoney / LootLabs) nhanh &amp; an toàn?</summary>
+            <p>Khi trang rút gọn mở ra, bạn chỉ làm theo đúng hướng dẫn đếm ngược trên trang (thường mất 10–15 giây) rồi bấm nút "Tiếp tục / Lấy link". <strong>Tuyệt đối không tải các file .exe lạ</strong> từ banner quảng cáo bật lên — file game thật duy nhất là <code>Shinobi_Offline_Full_v1.0.0.zip</code> dung lượng <strong>22.85 GB</strong> có mã SHA-256 khớp ở trên.</p>
+          </details>
+          <details class="cel-panel">
+            <summary>Máy có cần mạng Internet khi đang chơi game không?</summary>
+            <p>Không! Sau khi bật quyền Root trên MuMu Player 12 và chạy qua file <code>.bat</code> đi kèm, chế độ <code>-OfflineCdn</code> sẽ chuyển hướng toàn bộ tài nguyên về máy chủ cục bộ <code>127.0.0.1:8080</code> để bạn chơi 100% không cần Internet.</p>
+          </details>
+          <details class="cel-panel">
+            <summary>File save tài khoản của mình nằm ở đâu? Đổi máy có giữ được không?</summary>
+            <p>Toàn bộ tài khoản, Ninja và tiến trình chơi của bạn nằm trong duy nhất 1 file <code>data\shinobi.db</code>. Chỉ cần copy file này sang máy khác là giữ nguyên 100% dữ liệu.</p>
+          </details>
+          <details class="cel-panel">
+            <summary>Báo "Chưa tìm thấy adb.exe" khi chạy script .bat thì xử lý thế nào?</summary>
+            <p>Hãy mở MuMu Player 12 (hoặc LDPlayer) lên màn hình chính trước rồi chạy lại file <code>.bat</code>. Nếu cài giả lập ở ổ đĩa khác ổ <code>C:\</code>, chỉ cần đặt biến môi trường <code>SHINOBI_ADB_PATH</code> trỏ tới file <code>adb.exe</code> trong thư mục giả lập.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-icon" src="assets/shinobi-icon.webp" alt="Shinobi Offline" width="38" height="38" />
+        <div>
+          <strong id="footerAuthor">Shinobi Offline Community</strong>
+          <p class="muted small">Bản đóng gói bảo tồn offline dành cho cộng đồng. Kiểm tra mã SHA-256 sau khi tải để đảm bảo toàn vẹn tệp.</p>
+        </div>
+      </div>
+      <div id="communityLinks" class="community-links"></div>
+    </div>
+  </footer>
+
+  <!-- AD-GATE INTERSTITIAL MODAL -->
+  <div id="adModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card cel-panel">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Đóng">✕</button>
+      <div class="modal-head-row">
+        <img class="modal-icon" src="assets/shinobi-icon.webp" alt="" width="48" height="48" />
+        <div>
+          <div class="modal-badge" id="modalProviderBadge">Link4m</div>
+          <h3 id="modalTitle">Đang Chuẩn Bị Link Tải Xuống</h3>
+        </div>
+      </div>
+      <p id="modalSubtitle" class="muted">
+        Bạn sắp được chuyển tới trang rút gọn để nhận link tải bản Full 22.85 GB.
+      </p>
+
+      <div class="safety-box">
+        <strong>Mẹo vượt link an toàn:</strong>
+        <ul>
+          <li>Chỉ làm theo bước đếm ngược của <span id="modalProviderInline">Link4m</span> để lấy link đích (<span id="modalHostInline">Google Drive</span>).</li>
+          <li>Nếu có tab quảng cáo lạ bật ra, chỉ cần đóng tab đó và quay lại tab chính.</li>
+          <li>File chuẩn duy nhất là <code>Shinobi_Offline_Full_v1.0.0.zip</code> (<strong>22.85 GB</strong>).</li>
+        </ul>
+      </div>
+
+      <!-- Optional Ad Banner inside modal -->
+      <div id="modalAdSlot" class="modal-ad-slot hidden"></div>
+
+      <div id="placeholderWarning" class="warn-box hidden">
+        <strong>Chế độ xem trước (Chưa dán link thật):</strong><br />
+        Mở file <code>config.js</code> và thay giá trị <code id="placeholderKey">DAN_LINK_...</code> bằng link Link4m / Yeumoney / LootLabs thật của bạn.
+      </div>
+
+      <div class="modal-actions">
+        <a id="proceedLinkBtn" class="btn btn-lg btn-chakra btn-full disabled" href="#" target="_blank" rel="noopener noreferrer">
+          Vui lòng chờ <span id="countdownNum">5</span> giây...
+        </a>
+        <a id="sponsorBtn" class="btn btn-md btn-ember-outline btn-full hidden" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GAMEPLAY SCREENSHOTS -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-card cel-panel">
+      <button id="closeLightboxBtn" class="modal-close" type="button" aria-label="Đóng ảnh">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- VIDEO GUIDE MODAL (YouTube / Google Drive / MP4 / MOV) -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Video hướng dẫn vượt link">
+    <div class="video-modal-card cel-panel">
+      <button id="closeVideoBtn" class="modal-close" type="button" aria-label="Đóng video">✕</button>
+      <div class="video-modal-head">
+        <span class="modal-badge">Hướng Dẫn</span>
+        <strong id="videoModalTitle">Video Hướng Dẫn Vượt Link</strong>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="guideIframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+        <video id="guideVideo" controls playsinline preload="metadata" class="hidden"></video>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="ads.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
