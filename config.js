@@ -78,6 +78,18 @@ window.SHINOBI_SITE_CONFIG = {
       enabled: true,
       note: "Dùng để tải trực tiếp gói dữ liệu 20 GB + 4.441 gói Việt hóa (tương thích hoàn toàn với nút Nạp Data trong APK v1.1.0)",
     },
+    {
+      id: "gofile-link4m",
+      mirrorKey: "gofile",
+      name: "Link Dự Phòng Gofile.io — APK v1.1.0 (1.65 GB) + SHA-256",
+      host: "Gofile.io (Dự phòng tốc độ cao)",
+      adProvider: "Link4m",
+      adHint: "Link dự phòng chứa Naruto_Offline_v1.1.0.apk (1.65 GB) và file .sha256 (dùng khi Google Drive hết băng thông 24h)",
+      badge: "Dự phòng APK",
+      recommended: false,
+      enabled: true,
+      note: "Dùng khi Google Drive vượt giới hạn tải 24h · Gồm Naruto_Offline_v1.1.0.apk + file kiểm chứng SHA-256 (chưa gồm Data .zip 22.85 GB)",
+    },
   ],
 
   lazyAdScripts: [],

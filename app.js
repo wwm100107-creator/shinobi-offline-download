@@ -665,6 +665,16 @@
     setText("modalSubtitle", mirror.adHint || "Đang xác thực phiên HMAC từ máy chủ bảo vệ...");
     setText("modalProviderInline", mirror.adProvider || "Link4m");
     setText("modalHostInline", mirror.host || "Google Drive");
+    const hostTipEl = $("modalHostTip");
+    if (hostTipEl) {
+      if (mirror.mirrorKey === "gofile") {
+        hostTipEl.innerHTML =
+          'Tới <strong>Gofile.io</strong>, bấm nút <strong>Download</strong> cạnh file <code>Naruto_Offline_v1.1.0.apk</code> (1.65 GB) và file <code>.sha256</code> để kiểm chứng.';
+      } else {
+        hostTipEl.innerHTML =
+          'Tới Google Drive, nếu thấy báo "Không thể quét vi-rút" (do file lớn), cứ bấm <strong>Vẫn tải xuống (Download anyway)</strong>.';
+      }
+    }
     mountAdSlot("modalAdSlot", inter.modalBannerHtml || "");
     if (sponsorBtn) sponsorBtn.classList.add("hidden");
     if (warnBox) warnBox.classList.add("hidden");
