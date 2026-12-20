@@ -83,7 +83,7 @@ window.SHINOBI_SITE_CONFIG = {
 
   interstitial: {
     enabled: true,
-    countdownSeconds: 2,
+    countdownSeconds: 1,
     modalBannerHtml: "",
     sponsorButtonText: "",
     sponsorButtonUrl: "",

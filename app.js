@@ -14,12 +14,16 @@
   const minAwaySec = Math.max(3, Number(secCfg.minAwaySeconds ?? 6));
   const minAwayMs = minAwaySec * 1000;
   const adblockGuardEnabled = secCfg.adblockGuard !== false;
+  const STORAGE_KEY = "shinobi_gate_v2";
+  const STATE_TTL_MS = 2 * 60 * 60 * 1000;
 
   let countdownTimer = null;
+  let taskPollTimer = null;
   let adblockBlocked = false;
   let gateToken = null;
   let gateStartPromise = null;
-  let totalVerifiedAwayMs = 0;
+  let activeTaskIdx = null;
+  let activeTaskStartedAt = 0;
 
   // Expiration guard
   const flowCfg = cfg.unlockFlow || {};
@@ -38,6 +42,41 @@
   let completedTasks = 0;
   let allUnlocked = totalTasks === 0;
 
+  function loadSavedState() {
+    try {
+      const raw = window.sessionStorage && window.sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const st = JSON.parse(raw);
+      if (!st || typeof st !== "object") return null;
+      if (st.savedAt && Date.now() - Number(st.savedAt) > STATE_TTL_MS) {
+        window.sessionStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return st;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveState() {
+    try {
+      if (!window.sessionStorage) return;
+      window.sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          token: gateToken,
+          completedTasks,
+          allUnlocked,
+          activeTaskIdx,
+          activeTaskStartedAt,
+          savedAt: Date.now(),
+        })
+      );
+    } catch (_) {
+      // Ignore WebView restricted storage errors
+    }
+  }
+
   function setText(id, val) {
     const el = $(id);
     if (el && val !== undefined && val !== null) el.textContent = String(val);
@@ -49,7 +88,7 @@
     toast.textContent = msg;
     toast.classList.remove("hidden");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => toast.classList.add("hidden"), 3200);
+    toast._t = setTimeout(() => toast.classList.add("hidden"), 3400);
   }
 
   function copyText(text, label) {
@@ -87,24 +126,27 @@
   }
 
   /* ==========================================================================
-   *  DUAL-PROBE ADBLOCK DETECTOR (ads.js network bait + DOM cosmetic bait)
+   *  ZERO-FALSE-POSITIVE DUAL-CONSENSUS ADBLOCK DETECTOR
+   *  Requires BOTH network script block (ads.js) AND DOM cosmetic filter hide
+   *  so flaky 4G / Edge / Safari / Zalo / TikTok WebView never false-flag.
    * ========================================================================== */
   async function detectAdBlock() {
     if (!adblockGuardEnabled) return false;
 
-    // Probe 1: ads.js loaded via <script src="ads.js">
-    let scriptBlocked = window.__SHINOBI_AD_PROBE_OK !== true;
+    const scriptBlocked = window.__SHINOBI_AD_PROBE_OK !== true;
+    if (!scriptBlocked) {
+      return false;
+    }
 
-    // Probe 2: DOM cosmetic filter bait element
     const bait = document.createElement("div");
-    bait.className = "adsbox ad-banner pub_300x250 text-ad sponsor-ad";
+    bait.className = "adsbox ad-banner pub_300x250 text-ad";
     bait.setAttribute("aria-hidden", "true");
     bait.style.cssText =
       "position:fixed;left:-9999px;top:-9999px;width:300px;height:250px;pointer-events:none;opacity:0.01;";
     bait.innerHTML = "&nbsp;";
     document.body.appendChild(bait);
 
-    await new Promise((r) => setTimeout(r, 60));
+    await new Promise((r) => setTimeout(r, 70));
     const cs = window.getComputedStyle ? window.getComputedStyle(bait) : null;
     const domHidden =
       bait.offsetHeight === 0 ||
@@ -112,18 +154,16 @@
       (cs && (cs.display === "none" || cs.visibility === "hidden"));
     document.body.removeChild(bait);
 
-    // Probe 3: fresh network fetch of local ads.js (catches dynamic re-enabling)
-    let fetchBlocked = false;
-    if (!scriptBlocked && window.location.protocol.startsWith("http")) {
-      try {
-        const resp = await fetch("ads.js?p=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) fetchBlocked = true;
-      } catch (_) {
-        fetchBlocked = true;
-      }
-    }
+    return Boolean(scriptBlocked && domHidden);
+  }
 
-    return Boolean(scriptBlocked || domHidden || fetchBlocked);
+  function setTaskInteractive(el, enabled) {
+    if (!el) return;
+    el.classList.toggle("is-disabled", !enabled);
+    el.setAttribute("aria-disabled", enabled ? "false" : "true");
+    if (el.tagName === "BUTTON") {
+      el.disabled = !enabled;
+    }
   }
 
   async function runAdBlockGuard() {
@@ -133,14 +173,13 @@
       alertBox.classList.toggle("hidden", !adblockBlocked);
     }
 
-    // Lock or unlock first uncompleted task button
     for (let i = 0; i < totalTasks; i++) {
       const btn = $("unlockTaskBtn_" + i);
       if (!btn || btn.classList.contains("is-done")) continue;
       if (adblockBlocked) {
-        btn.disabled = true;
+        setTaskInteractive(btn, false);
       } else {
-        btn.disabled = i > completedTasks;
+        setTaskInteractive(btn, i <= completedTasks);
       }
     }
 
@@ -149,25 +188,28 @@
   }
 
   /* ==========================================================================
-   *  CLOUDFLARE WORKER HMAC GATE API CLIENT
+   *  CLOUDFLARE WORKER HMAC GATE API CLIENT (Mobile & WebView Resilient)
    * ========================================================================== */
-  async function callGate(path, payload) {
+  async function callGate(path, payload, keepalive) {
     if (!gateApiBase) return { ok: false, error: "no_gate_configured" };
-    const resp = await fetch(gateApiBase + path, {
+    const opts = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload || {}),
-    });
+    };
+    if (keepalive) opts.keepalive = true;
+    const resp = await fetch(gateApiBase + path, opts);
     const data = await resp.json().catch(() => ({ ok: false, error: "bad_json" }));
     return { status: resp.status, ...data };
   }
 
   async function initGateSession() {
-    if (!gateApiBase || adblockBlocked) return;
+    if (!gateApiBase || adblockBlocked || gateToken) return;
     try {
-      const res = await callGate("/api/session", {});
+      const res = await callGate("/api/session", {}, false);
       if (res && res.ok && res.token) {
         gateToken = res.token;
+        saveState();
       }
     } catch (err) {
       console.warn("Gate session init warning:", err);
@@ -177,11 +219,10 @@
   async function markGateTaskStart() {
     if (!gateApiBase) return;
     try {
-      if (!gateToken) await initGateSession();
-      if (!gateToken) return;
-      const res = await callGate("/api/task-start", { token: gateToken });
+      const res = await callGate("/api/task-start", { token: gateToken || "" }, true);
       if (res && res.ok && res.token) {
         gateToken = res.token;
+        saveState();
       }
     } catch (err) {
       console.warn("Gate task-start warning:", err);
@@ -262,7 +303,7 @@
   }
 
   /* ==========================================================================
-   *  STEP-BY-STEP UNLOCK CHECKLIST WITH REAL TAB-AWAY (>= 6s) VERIFICATION
+   *  STEP-BY-STEP UNLOCK CHECKLIST (Mobile WebView & Back-Button Bulletproof)
    * ========================================================================== */
   function renderUnlockChecklist() {
     const box = $("unlockChecklistBox");
@@ -280,11 +321,19 @@
     updateUnlockProgress();
 
     activeTasks.forEach((task, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const hasUrl = !isPlaceholderUrl(task.url);
+      // Use a real <a> tag for external TikTok links so iOS/Android/TikTok/Zalo WebViews never block popups
+      const btn = document.createElement(hasUrl ? "a" : "button");
+      if (hasUrl) {
+        btn.href = task.url;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      } else {
+        btn.type = "button";
+      }
       btn.className = "unlock-task-btn";
       btn.id = "unlockTaskBtn_" + idx;
-      if (idx > 0) btn.disabled = true;
+      if (idx > completedTasks) setTaskInteractive(btn, false);
 
       const iconWrap = document.createElement("span");
       iconWrap.className = "task-icon-badge task-icon-" + (task.icon || "ads");
@@ -308,11 +357,17 @@
       right.textContent = idx === 0 ? "Bấm mở ›" : "Chờ bước " + idx;
 
       btn.append(iconWrap, textCol, right);
-      btn.addEventListener("click", () => runUnlockTask(idx));
+      btn.addEventListener("click", (ev) => {
+        if (adblockBlocked || btn.classList.contains("is-disabled") || btn.classList.contains("is-done")) {
+          ev.preventDefault();
+          if (adblockBlocked) showToast("⚠ Hãy tắt AdBlock trước rồi bấm Kiểm tra lại!");
+          return;
+        }
+        startUnlockTask(idx);
+      });
       list.appendChild(btn);
     });
 
-    // Help Video buttons
     const helpRow = $("unlockHelpRow");
     const validVideos = (flowCfg.helpVideos || []).filter((v) => v && v.url && v.url.trim());
     if (helpRow) {
@@ -365,138 +420,109 @@
     }
   }
 
-  function runUnlockTask(idx) {
-    if (adblockBlocked) {
-      showToast("⚠ Hãy tắt AdBlock trước rồi bấm Kiểm tra lại!");
+  function startUnlockTask(idx) {
+    if (adblockBlocked) return;
+    const btn = $("unlockTaskBtn_" + idx);
+    const statusEl = $("unlockTaskStatus_" + idx);
+    if (!btn || btn.classList.contains("is-done")) return;
+
+    // Preserve earliest start timestamp if user taps a second time while already counting
+    if (activeTaskIdx !== idx || !activeTaskStartedAt) {
+      activeTaskIdx = idx;
+      activeTaskStartedAt = Date.now();
+    }
+    saveState();
+
+    // Seal server-side started_at timestamp via Cloudflare Worker HMAC (keepalive survives tab switch)
+    gateStartPromise = markGateTaskStart();
+
+    btn.classList.remove("is-failed");
+    btn.classList.add("is-waiting");
+    if (statusEl) {
+      const rem = Math.max(1, Math.ceil((minAwayMs - (Date.now() - activeTaskStartedAt)) / 1000));
+      statusEl.textContent = "Đang xác nhận (" + rem + "s)...";
+    }
+
+    ensureTaskClockRunning();
+  }
+
+  function ensureTaskClockRunning() {
+    if (taskPollTimer) clearInterval(taskPollTimer);
+    taskPollTimer = setInterval(syncTaskProgressFromClock, 300);
+    syncTaskProgressFromClock();
+  }
+
+  function syncTaskProgressFromClock() {
+    if (activeTaskIdx === null || !activeTaskStartedAt) return;
+    const idx = activeTaskIdx;
+    const btn = $("unlockTaskBtn_" + idx);
+    const statusEl = $("unlockTaskStatus_" + idx);
+    if (!btn || btn.classList.contains("is-done")) {
+      clearInterval(taskPollTimer);
+      taskPollTimer = null;
       return;
     }
 
-    const task = activeTasks[idx];
-    const btn = $("unlockTaskBtn_" + idx);
-    const statusEl = $("unlockTaskStatus_" + idx);
-    if (!task || !btn || btn.disabled) return;
-
-    // Open TikTok immediately inside synchronous user gesture (prevents popup blocker on mobile)
-    if (!isPlaceholderUrl(task.url)) {
-      window.open(task.url, "_blank", "noopener,noreferrer");
+    const elapsed = Date.now() - activeTaskStartedAt;
+    if (elapsed >= minAwayMs) {
+      clearInterval(taskPollTimer);
+      taskPollTimer = null;
+      activeTaskIdx = null;
+      finishTask(idx, true);
+    } else {
+      const rem = Math.max(1, Math.ceil((minAwayMs - elapsed) / 1000));
+      btn.classList.add("is-waiting");
+      if (statusEl) statusEl.textContent = "Đang xác nhận (" + rem + "s)...";
     }
-
-    // Seal server-side started_at timestamp via Cloudflare Worker HMAC
-    gateStartPromise = markGateTaskStart();
-
-    btn.disabled = true;
-    btn.classList.remove("is-failed");
-    btn.classList.add("is-waiting");
-    if (statusEl) statusEl.textContent = "Đang chờ trên TikTok (" + minAwaySec + "s)...";
-
-    // Track REAL time away from this tab (visibilitychange + window blur/focus)
-    let awayStart = document.hidden ? Date.now() : null;
-    let accumulatedAway = 0;
-    let leftThisTabAtLeastOnce = document.hidden;
-    let settled = false;
-
-    function currentAwayMs() {
-      return accumulatedAway + (awayStart ? Date.now() - awayStart : 0);
-    }
-
-    function onLeave() {
-      if (settled) return;
-      leftThisTabAtLeastOnce = true;
-      if (!awayStart) awayStart = Date.now();
-    }
-
-    function onReturn() {
-      if (settled) return;
-      if (awayStart) {
-        accumulatedAway += Date.now() - awayStart;
-        awayStart = null;
-      }
-      const awayNow = currentAwayMs();
-      if (awayNow >= minAwayMs) {
-        cleanup();
-        totalVerifiedAwayMs = Math.max(totalVerifiedAwayMs, awayNow);
-        finishTask(idx);
-      } else if (leftThisTabAtLeastOnce) {
-        // User closed/left TikTok too fast (< 6s) — reject & require retry!
-        cleanup();
-        const sec = Math.max(1, Math.floor(awayNow / 1000));
-        btn.disabled = false;
-        btn.classList.remove("is-waiting");
-        btn.classList.add("is-failed");
-        if (statusEl) statusEl.textContent = "Quá nhanh (" + sec + "s/" + minAwaySec + "s) — Mở lại ›";
-        showToast("⚠ Bạn quay lại quá sớm (" + sec + "s)! Hãy mở TikTok bấm Follow @liwctuaz tối thiểu " + minAwaySec + " giây rồi quay lại.");
-      }
-    }
-
-    function onVisChange() {
-      if (document.hidden) onLeave();
-      else onReturn();
-    }
-
-    // Also poll every 500ms while user stays on TikTok so status updates live & catches split-screen
-    const poll = setInterval(() => {
-      if (settled) return;
-      if (document.hidden && !awayStart) onLeave();
-      const awayNow = currentAwayMs();
-      if (leftThisTabAtLeastOnce && awayNow >= minAwayMs && !document.hidden) {
-        cleanup();
-        totalVerifiedAwayMs = Math.max(totalVerifiedAwayMs, awayNow);
-        finishTask(idx);
-      } else if (leftThisTabAtLeastOnce) {
-        const rem = Math.max(1, Math.ceil((minAwayMs - awayNow) / 1000));
-        if (statusEl) statusEl.textContent = "Ở lại TikTok " + rem + "s...";
-      }
-    }, 500);
-
-    // Safety timeout if popup was blocked by browser & user never left tab after 12s
-    const blockGuard = setTimeout(() => {
-      if (!settled && !leftThisTabAtLeastOnce) {
-        cleanup();
-        btn.disabled = false;
-        btn.classList.remove("is-waiting");
-        btn.classList.add("is-failed");
-        if (statusEl) statusEl.textContent = "Chưa mở TikTok — Thử lại ›";
-        showToast("Hãy cho phép mở tab TikTok và bấm Follow @liwctuaz tối thiểu " + minAwaySec + " giây!");
-      }
-    }, 12000);
-
-    function cleanup() {
-      settled = true;
-      clearInterval(poll);
-      clearTimeout(blockGuard);
-      document.removeEventListener("visibilitychange", onVisChange);
-      window.removeEventListener("blur", onLeave);
-      window.removeEventListener("focus", onReturn);
-    }
-
-    document.addEventListener("visibilitychange", onVisChange);
-    window.addEventListener("blur", onLeave);
-    window.addEventListener("focus", onReturn);
   }
 
-  function finishTask(idx) {
+  function finishTask(idx, announce) {
     const btn = $("unlockTaskBtn_" + idx);
     const statusEl = $("unlockTaskStatus_" + idx);
     if (btn) {
       btn.classList.remove("is-waiting", "is-failed");
       btn.classList.add("is-done");
-      btn.disabled = true;
+      setTaskInteractive(btn, false);
     }
     if (statusEl) statusEl.textContent = "✓ Đã xác nhận";
 
-    completedTasks += 1;
+    completedTasks = Math.max(completedTasks, idx + 1);
 
     if (idx + 1 < totalTasks) {
       const nextBtn = $("unlockTaskBtn_" + (idx + 1));
       const nextStatus = $("unlockTaskStatus_" + (idx + 1));
-      if (nextBtn) nextBtn.disabled = adblockBlocked;
+      if (nextBtn) setTaskInteractive(nextBtn, !adblockBlocked);
       if (nextStatus) nextStatus.textContent = "Bấm mở ›";
     } else {
       allUnlocked = true;
-      showToast("🔓 Đã xác nhận! Bấm nút bên dưới để nhận link tải.");
+      if (announce) showToast("🔓 Đã xác nhận! Bấm nút bên dưới để nhận link tải.");
       syncUnlockState();
     }
     updateUnlockProgress();
+    saveState();
+  }
+
+  function restoreGateState() {
+    const saved = loadSavedState();
+    if (!saved) return;
+
+    if (saved.token && typeof saved.token === "string") {
+      gateToken = saved.token;
+    }
+
+    const savedDoneCount = Math.min(totalTasks, Math.max(0, Number(saved.completedTasks || 0)));
+    for (let i = 0; i < savedDoneCount; i++) {
+      finishTask(i, false);
+    }
+
+    if (!allUnlocked && saved.activeTaskIdx !== null && saved.activeTaskIdx !== undefined && saved.activeTaskStartedAt) {
+      activeTaskIdx = Number(saved.activeTaskIdx);
+      activeTaskStartedAt = Number(saved.activeTaskStartedAt);
+      if (!gateToken) {
+        gateStartPromise = markGateTaskStart();
+      }
+      ensureTaskClockRunning();
+    }
   }
 
   /* ==========================================================================
@@ -608,6 +634,22 @@
     openProtectedModal(mirror);
   }
 
+  function waitCountdownText(btn, labelPrefix, seconds) {
+    return new Promise((resolve) => {
+      let left = Math.max(1, Math.ceil(seconds));
+      btn.textContent = labelPrefix + " (" + left + "s)...";
+      const t = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(t);
+          resolve();
+        } else {
+          btn.textContent = labelPrefix + " (" + left + "s)...";
+        }
+      }, 1000);
+    });
+  }
+
   async function openProtectedModal(mirror) {
     const modal = $("adModal");
     const proceedBtn = $("proceedLinkBtn");
@@ -635,39 +677,47 @@
       if (gateStartPromise) {
         await gateStartPromise;
       }
+      if (!gateToken) {
+        await markGateTaskStart();
+      }
 
-      let res = await callGate("/api/unlock", {
-        token: gateToken,
-        mirror: mirror.mirrorKey || "primary",
-        away_ms: Math.max(totalVerifiedAwayMs, minAwayMs),
-        adblock_clear: !adblockBlocked,
-      });
+      const requestUnlock = () =>
+        callGate(
+          "/api/unlock",
+          {
+            token: gateToken,
+            mirror: mirror.mirrorKey || "primary",
+            away_ms: minAwayMs,
+            adblock_clear: !adblockBlocked,
+          },
+          false
+        );
 
-      // Handle small network jitter (<= 3s) between client tab return & server task-start timestamp
-      if (res && !res.ok && res.error === "too_fast" && Number(res.remaining_sec || 0) <= 3) {
-        const waitSec = Math.max(1, Number(res.remaining_sec || 1));
-        proceedBtn.textContent = "Đang hoàn tất xác thực HMAC (" + waitSec + "s)...";
-        await new Promise((r) => setTimeout(r, waitSec * 1000 + 250));
-        res = await callGate("/api/unlock", {
-          token: gateToken,
-          mirror: mirror.mirrorKey || "primary",
-          away_ms: Math.max(totalVerifiedAwayMs, minAwayMs + waitSec * 1000),
-          adblock_clear: !adblockBlocked,
-        });
+      let res = await requestUnlock();
+
+      // Self-heal expired or missing server started_at (e.g. mobile network drop on click)
+      if (res && !res.ok && res.error === "invalid_or_incomplete_session") {
+        gateToken = null;
+        await markGateTaskStart();
+        await waitCountdownText(proceedBtn, "Đang đồng bộ phiên bảo vệ", minAwaySec);
+        res = await requestUnlock();
+      }
+
+      // Smoothly wait any slight network-latency delta reported by server clock
+      if (res && !res.ok && res.error === "too_fast") {
+        const waitSec = Math.max(1, Math.min(8, Number(res.remaining_sec || 2)));
+        await waitCountdownText(proceedBtn, "Đang hoàn tất xác thực HMAC", waitSec);
+        res = await requestUnlock();
       }
 
       if (!res || !res.ok || !res.url) {
         const errCode = (res && res.error) || "verify_failed";
-        if (errCode === "too_fast") {
-          const rem = res.remaining_sec || 3;
-          proceedBtn.textContent = "Chưa đủ thời gian xác thực (" + rem + "s)";
-          showToast("Máy chủ báo bạn thao tác quá nhanh — vui lòng chờ thêm " + rem + " giây rồi bấm lại!");
-        } else if (errCode === "adblock_detected") {
+        if (errCode === "adblock_detected") {
           proceedBtn.textContent = "Vui lòng tắt AdBlock";
           runAdBlockGuard();
         } else {
-          proceedBtn.textContent = "Phiên đã hết hạn — vui lòng tải lại trang";
-          showToast("Phiên xác thực đã hết hạn. Hãy tải lại trang để lấy phiên mới!");
+          proceedBtn.textContent = "Không thể xác thực — Đóng và bấm thử lại";
+          showToast("Kết nối chập chờn — hãy bấm lại nút Nhận Link Tải nhé!");
         }
         return;
       }
@@ -691,8 +741,8 @@
         }, 1000);
       }
     } catch (err) {
-      proceedBtn.textContent = "Lỗi kết nối cổng xác thực — Thử lại";
-      showToast("Không kết nối được cổng Cloudflare Worker — hãy kiểm tra mạng và thử lại!");
+      proceedBtn.textContent = "Lỗi kết nối mạng — Đóng và bấm lại";
+      showToast("Không kết nối được cổng xác thực — kiểm tra mạng rồi bấm lại nhé!");
     }
   }
 
@@ -705,8 +755,8 @@
   /* ==========================================================================
    *  VIDEO GUIDE MODAL & LIGHTBOX
    * ========================================================================== */
-  function openVideoGuide(rawUrl, title) {
-    let u = String(rawUrl || "").trim();
+  function openVideoGuide(rawUrl) {
+    const u = String(rawUrl || "").trim();
     if (!u || /^javascript:/i.test(u)) return;
     window.open(u, "_blank", "noopener,noreferrer");
   }
@@ -748,8 +798,7 @@
 
     const recheckBtn = $("recheckAdblockBtn");
     if (recheckBtn) {
-      recheckBtn.addEventListener("click", async () => {
-        // Reload guarantees ads.js script re-executes if user just whitelisted this site
+      recheckBtn.addEventListener("click", () => {
         window.location.reload();
       });
     }
@@ -799,6 +848,13 @@
         closeLightbox();
       }
     });
+
+    // Immediately sync countdown / unlock status whenever user returns from TikTok app or bfcache
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncTaskProgressFromClock();
+    });
+    window.addEventListener("focus", syncTaskProgressFromClock);
+    window.addEventListener("pageshow", syncTaskProgressFromClock);
   }
 
   /* ==========================================================================
@@ -874,19 +930,13 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
-  window.addEventListener("pageshow", (e) => {
-    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (e.persisted || (nav && nav.type === "back_forward")) {
-      window.location.reload();
-    }
-  });
-
   // Boot sequence
   hydrateReleaseInfo();
   mountAdSlot("topAdSlot", cfg.adSlots && cfg.adSlots.topBannerHtml);
   mountAdSlot("midAdSlot", cfg.adSlots && cfg.adSlots.midBannerHtml);
   renderUnlockChecklist();
   renderMirrors();
+  restoreGateState();
   wireEvents();
   startChakraEmbers();
 

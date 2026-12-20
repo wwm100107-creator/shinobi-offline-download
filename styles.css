@@ -907,20 +907,23 @@ code,
   background: linear-gradient(180deg, rgba(255, 184, 42, 0.1), rgba(22, 8, 4, 0.85));
   color: var(--text);
   font-family: inherit;
+  text-decoration: none;
   text-align: left;
   cursor: pointer;
   box-shadow: 3px 3px 0 #090301;
   transition: transform 0.14s ease, border-color 0.15s ease, opacity 0.2s ease, background 0.15s ease;
 }
 
-.unlock-task-btn:hover:not(:disabled) {
+.unlock-task-btn:hover:not(:disabled):not(.is-disabled):not(.is-done) {
   border-color: var(--gold-bright);
   transform: translate(-1px, -1px);
   background: linear-gradient(180deg, rgba(255, 208, 68, 0.18), rgba(38, 13, 5, 0.92));
 }
 
-.unlock-task-btn:disabled {
+.unlock-task-btn:disabled,
+.unlock-task-btn.is-disabled {
   cursor: not-allowed;
+  pointer-events: none;
   opacity: 0.5;
   box-shadow: 2px 2px 0 #090301;
 }
